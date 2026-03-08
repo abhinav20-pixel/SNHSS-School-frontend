@@ -1,0 +1,107 @@
+/* Custom Styles & Utilities */
+
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+    }
+    
+    body {
+        @apply font-sans;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Outfit', sans-serif;
+    }
+
+    /* Custom Selection */
+    ::selection {
+        @apply bg-primary/30 text-primary dark:bg-primary/50 dark:text-white;
+    }
+}
+
+@layer components {
+    /* Glassmorphism Classes */
+    .glass {
+        @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-lg dark:bg-slate-900/70 dark:border-slate-800/50;
+    }
+    .glass-card {
+        @apply bg-white/80 backdrop-blur-lg border border-white/50 shadow-xl dark:bg-slate-800/80 dark:border-slate-700/50 transition-all duration-300;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    }
+    .glass-nav {
+        @apply bg-white/80 backdrop-blur-lg border-b border-gray-200/50 shadow-sm transition-all duration-300 dark:bg-slate-900/80 dark:border-slate-800/50;
+    }
+    .glass-nav.scrolled {
+        @apply bg-white/95 shadow-md border-gray-200/20 dark:bg-slate-900/95 dark:border-slate-800/20;
+    }
+
+    /* Modern Typography Components */
+    .heading-lg {
+        @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white;
+    }
+    .heading-md {
+        @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-slate-800 dark:text-slate-100;
+    }
+    
+    /* Interactive Navigation Links */
+    .nav-link {
+        @apply text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors duration-300 relative py-2;
+    }
+    .nav-link::after {
+        content: '';
+        @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 rounded-full;
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+        @apply w-full;
+    }
+    .nav-link.active {
+        @apply text-primary dark:text-primary;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    @apply bg-slate-50 dark:bg-slate-900;
+}
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full dark:bg-slate-700;
+}
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-600;
+}
+
+/* Base utilities for animations */
+.hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl;
+}
+
+/* Ripple Effect */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+.ripple-element {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 600ms linear;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shishu Niketan Higher Secondary School | Est. 1965</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN for simple frontend setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',   /* Blue-600 */
+                        secondary: '#1e40af', /* Blue-800 */
+                        dark: '#0f172a',      /* Slate-900 */
+                        light: '#f8fafc',     /* Slate-100 */
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body
+    class="bg-light text-slate-800 dark:bg-dark dark:text-slate-200 transition-colors duration-300 antialiased overflow-x-hidden">
+
+    <!-- Loading Animation -->
+    <div id="loader"
+        class="fixed inset-0 z-[100] bg-white dark:bg-slate-900 flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="text-5xl font-bold text-primary mb-6 tracking-wider animate-pulse flex items-center gap-2">
+            <i class="ph ph-graduation-cap text-6xl"></i>
+            <span>S N H S S</span>
+        </div>
+        <div class="w-64 h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+            <div id="loader-progress" class="h-full bg-primary w-0 rounded-full transition-all duration-300 relative">
+                <div class="absolute inset-0 bg-white/30 animate-[scan_1.5s_ease-in-out_infinite]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content wrapper -->
+    <main id="main-content" class="opacity-0 transition-opacity duration-1000">
+        <!-- Header -->
+        <header class="fixed w-full z-50 transition-all duration-300 transform translate-y-[-100%]" id="navbar">
+            <!-- Announcement Bar -->
+            <div class="bg-primary text-white py-1.5 px-4 text-[11px] md:text-sm font-medium overflow-hidden relative">
+                <div
+                    class="whitespace-nowrap animate-[marquee_25s_linear_infinite] inline-block hover:[animation-play-state:paused]">
+                    <span class="mx-6"><i class="ph-fill ph-megaphone text-yellow-300 mr-2"></i> Admissions open for
+                        academic session 2026. Apply now!</span>
+                    <span class="mx-6"><i class="ph-fill ph-trophy text-yellow-300 mr-2"></i> Ranked #1 in State Board
+                        Examinations 2025.</span>
+                    <span class="mx-6"><i class="ph-fill ph-calendar-star text-yellow-300 mr-2"></i> Upcoming Event:
+                        Annual Sports Meet on 15th March.</span>
+                </div>
+            </div>
+            <div class="glass-nav py-4 px-6 md:px-12 border-b border-white/20" id="nav-inner">
+                <div class="max-w-7xl mx-auto flex items-center justify-between">
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <div
+                            class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-lg shadow-primary/30 group-hover:scale-105 transition-transform">
+                            <i class="ph ph-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-bold text-lg leading-tight tracking-tight">Shishu Niketan</h1>
+                            <p
+                                class="text-[10px] uppercase tracking-widest text-gray-500 dark:text-gray-400 font-medium">
+                                Est. 1965</p>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden lg:flex items-center gap-6">
+                        <a href="index.html" class="nav-link active">Home</a>
+                        <a href="pages/administration.html" class="nav-link">Administration</a>
+                        <a href="pages/admission.html" class="nav-link">Admission</a>
+                        <div class="relative group">
+                            <button class="nav-link flex items-center gap-1">
+                                Portals <i
+                                    class="ph ph-caret-down text-xs transition-transform group-hover:rotate-180"></i>
+                            </button>
+                            <div
+                                class="absolute top-full left-0 mt-2 w-48 glass-card rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform translate-y-2 group-hover:translate-y-0 overflow-hidden flex flex-col py-2">
+                                <a href="pages/students-corner.html"
+                                    class="px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">Students
+                                    Corner</a>
+                                <a href="#portal"
+                                    class="px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">Teacher
+                                    Portal</a>
+                            </div>
+                        </div>
+                        <a href="pages/library.html" class="nav-link">Library</a>
+                        <a href="pages/resources.html" class="nav-link">Facilities</a>
+                        <a href="pages/contact.html" class="nav-link">Contact</a>
+                    </nav>
+
+                    <div class="hidden lg:flex items-center gap-4">
+                        <button id="theme-toggle"
+                            class="p-2.5 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative overflow-hidden group">
+                            <i class="ph ph-moon text-xl dark:hidden group-hover:scale-110 transition-transform"></i>
+                            <i
+                                class="ph ph-sun text-xl hidden dark:block text-yellow-500 group-hover:scale-110 transition-transform"></i>
+                        </button>
+                        <a href="pages/admission.html"
+                            class="bg-primary hover:bg-secondary text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-lg shadow-primary/30 hover:shadow-primary/50 flex items-center gap-2 group">
+                            <span>Apply Now</span>
+                            <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 text-2xl">
+                        <i class="ph ph-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="relative h-screen flex flex-col items-center justify-center overflow-hidden">
+            <!-- Background Slider (Swiper) -->
+            <div class="absolute inset-0 z-0">
+                <div class="swiper heroSwiper h-full w-full">
+                    <div class="swiper-wrapper">
+                        <!-- Default high quality images representing school life -->
+                        <div class="swiper-slide bg-cover bg-center"
+                            style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop');">
+                        </div>
+                        <div class="swiper-slide bg-cover bg-center"
+                            style="background-image: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=2070&auto=format&fit=crop');">
+                        </div>
+                        <div class="swiper-slide bg-cover bg-center"
+                            style="background-image: url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?q=80&w=2069&auto=format&fit=crop');">
+                        </div>
+                    </div>
+                </div>
+                <!-- Gradient Overlay -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/60 to-transparent z-10 dark:from-slate-900/95 dark:via-slate-900/80">
+                </div>
+                <!-- Animated Floating Elements -->
+                <div
+                    class="absolute top-1/4 left-10 w-48 h-48 bg-primary/20 rounded-full blur-3xl animate-pulse z-10 pointer-events-none">
+                </div>
+                <div class="absolute bottom-1/4 right-20 w-64 h-64 bg-yellow-400/20 rounded-full blur-3xl animate-pulse z-10 pointer-events-none"
+                    style="animation-delay: 1s;"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full pt-16">
+                <div class="max-w-2xl">
+                    <div class="overflow-hidden mb-3 hero-anim-container">
+                        <p
+                            class="text-yellow-400 font-semibold tracking-widest uppercase text-sm md:text-base hero-anim inline-flex items-center gap-2">
+                            <i class="ph-fill ph-star"></i> Established 1965
+                        </p>
+                    </div>
+                    <div class="overflow-hidden mb-6 hero-anim-container">
+                        <h2 class="heading-lg text-white hero-anim leading-tight">
+                            Welcome to <br>
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-300">Shishu
+                                Niketan</span>
+                        </h2>
+                    </div>
+                    <div class="overflow-hidden mb-10 hero-anim-container">
+                        <p class="text-slate-300 text-lg md:text-xl hero-anim font-light leading-relaxed">
+                            Empowering minds and shaping futures for over six decades. Experience excellence in
+                            education, character building, and holistic development.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4 hero-anim-btn opacity-0 translate-y-[20px]">
+                        <a href="pages/admission.html"
+                            class="bg-primary hover:bg-secondary text-white px-8 py-3.5 rounded-full font-medium transition-all shadow-lg shadow-primary/30 hover:shadow-primary/50 flex items-center gap-2 group hover-lift">
+                            <span>Apply for Admission</span>
+                            <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#stats"
+                            class="glass text-white hover:bg-white/20 px-8 py-3.5 rounded-full font-medium transition-all flex items-center gap-2 group hover-lift border-white/30">
+                            <span>Explore School</span>
+                            <i class="ph ph-compass group-hover:rotate-45 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <a href="#stats"
+                class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 animate-bounce cursor-pointer opacity-80 hover:opacity-100 transition-opacity">
+                <span class="text-white text-[10px] uppercase tracking-widest font-medium">Scroll To Explore</span>
+                <i
+                    class="ph ph-arrow-down text-white text-lg bg-white/10 p-2 rounded-full backdrop-blur-sm border border-white/20"></i>
+            </a>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats"
+            class="py-16 bg-white dark:bg-slate-900 relative z-20 border-b border-gray-100 dark:border-slate-800 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+                    <!-- Stat 1 -->
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="0">
+                        <div
+                            class="w-16 h-16 mx-auto bg-blue-50 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-4 group-hover:-translate-y-2 transition-transform duration-300 shadow-sm border border-blue-100 dark:border-slate-700">
+                            <i class="ph-fill ph-users text-3xl text-primary"></i>
+                        </div>
+                        <h3
+                            class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-2 flex justify-center items-center font-heading">
+                            <span class="counter-anim" data-target="1000">0</span>+
+                        </h3>
+                        <p class="text-slate-500 dark:text-slate-400 font-medium">Students Enrolled</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="w-16 h-16 mx-auto bg-blue-50 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-4 group-hover:-translate-y-2 transition-transform duration-300 shadow-sm border border-blue-100 dark:border-slate-700">
+                            <i class="ph-fill ph-chalkboard-teacher text-3xl text-primary"></i>
+                        </div>
+                        <h3
+                            class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-2 flex justify-center items-center font-heading">
+                            <span class="counter-anim" data-target="50">0</span>+
+                        </h3>
+                        <p class="text-slate-500 dark:text-slate-400 font-medium">Dedicated Teachers</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="w-16 h-16 mx-auto bg-blue-50 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-4 group-hover:-translate-y-2 transition-transform duration-300 shadow-sm border border-blue-100 dark:border-slate-700">
+                            <i class="ph-fill ph-medal text-3xl text-primary"></i>
+                        </div>
+                        <h3
+                            class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-2 flex justify-center items-center font-heading">
+                            <span class="counter-anim" data-target="60">0</span>+
+                        </h3>
+                        <p class="text-slate-500 dark:text-slate-400 font-medium">Years of Excellence</p>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div
+                            class="w-16 h-16 mx-auto bg-blue-50 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-4 group-hover:-translate-y-2 transition-transform duration-300 shadow-sm border border-blue-100 dark:border-slate-700">
+                            <i class="ph-fill ph-buildings text-3xl text-primary"></i>
+                        </div>
+                        <h3
+                            class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-2 flex justify-center items-center font-heading">
+                            <span class="counter-anim" data-target="20">0</span>+
+                        </h3>
+                        <p class="text-slate-500 dark:text-slate-400 font-medium">Campus Facilities</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About School Section -->
+        <section id="about"
+            class="py-24 bg-slate-50 dark:bg-slate-950 relative overflow-hidden transition-colors duration-300">
+            <!-- Decorative Elements -->
+            <div
+                class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-400/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3 pointer-events-none">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+                    <!-- Text Content -->
+                    <div data-aos="fade-right">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/50 dark:bg-blue-900/30 text-primary dark:text-blue-400 mb-6 border border-blue-200/50 dark:border-blue-800/50">
+                            <i class="ph-fill ph-info"></i>
+                            <span class="text-xs font-bold uppercase tracking-widest">About Our Institution</span>
+                        </div>
+                        <h2 class="heading-md mb-6 leading-tight">
+                            Nurturing Excellence Since <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">1965</span>
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300 text-lg mb-8 leading-relaxed">
+                            Shishu Niketan Higher Secondary School is a premier educational institution dedicated to
+                            fostering academic excellence, moral integrity, and holistic development. For over six
+                            decades, we have been a beacon of knowledge, shaping the leaders of tomorrow with
+                            state-of-em-art facilities and dedicated mentorship.
+                        </p>
+
+                        <div class="space-y-4">
+                            <!-- Offering 1 -->
+                            <div
+                                class="flex gap-5 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm hover-lift group">
+                                <div
+                                    class="w-14 h-14 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                    <i
+                                        class="ph-fill ph-books text-2xl text-primary group-hover:text-white transition-colors"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading">
+                                        Preparatory to Class 10</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Affiliated
+                                        under Board of Secondary Education, Assam (SEBA) for High School Leaving
+                                        Certificate (HSLC).</p>
+                                </div>
+                            </div>
+
+                            <!-- Offering 2 -->
+                            <div
+                                class="flex gap-5 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm hover-lift group">
+                                <div
+                                    class="w-14 h-14 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                    <i
+                                        class="ph-fill ph-student text-2xl text-primary group-hover:text-white transition-colors"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading">Class
+                                        11 & 12 (Higher Sec.)</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Affiliated
+                                        under Assam Higher Secondary Education Council (AHSEC) for Arts, Science, and
+                                        Commerce.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10">
+                            <a href="pages/resources.html"
+                                class="inline-flex items-center gap-2 text-primary font-semibold hover:text-secondary dark:hover:text-blue-300 transition-colors group">
+                                Explore all our academic programs
+                                <i class="ph ph-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Image / Visual Content -->
+                    <div class="relative" data-aos="fade-left">
+                        <!-- Backdrop Blur/Gradient -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-[2.5rem] transform translate-x-6 translate-y-6 -z-10 blur-2xl">
+                        </div>
+
+                        <!-- Main Image -->
+                        <div
+                            class="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white dark:border-slate-800 group">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=2070&auto=format&fit=crop"
+                                alt="School Students"
+                                class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-[1.5s] ease-out">
+                            <!-- Overlay Card -->
+                            <div
+                                class="absolute bottom-6 left-6 right-6 glass p-6 rounded-2xl transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                                <p
+                                    class="text-slate-800 dark:text-white font-medium text-lg flex items-start gap-3 italic">
+                                    <i class="ph-fill ph-quotes text-primary text-2xl mt-1"></i>
+                                    "Education is the most powerful weapon which you can use to change the world."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div
+                            class="absolute -top-8 -right-8 glass-card p-4 rounded-2xl animate-[bounce_3s_ease-in-out_infinite] shadow-xl border border-white/50 dark:border-slate-700/50 z-20">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center">
+                                    <i class="ph-fill ph-star text-yellow-500 text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider">
+                                        Ranked</p>
+                                    <p class="text-slate-900 dark:text-white font-bold whitespace-nowrap">Top 10 State
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Campus Section -->
+        <section id="campus" class="relative py-24 overflow-hidden">
+            <!-- Parallax Background -->
+            <div
+                class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?q=80&w=2069&auto=format&fit=crop')] bg-cover bg-fixed bg-center parallax-img pointer-events-none">
+            </div>
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-slate-900/85 dark:bg-slate-950/95 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center mb-16">
+                <span class="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-3 block"
+                    data-aos="fade-up">World Class Infrastructure</span>
+                <h2 class="heading-md text-white mb-6" data-aos="fade-up" data-aos-delay="100">Our <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-primary">Campus</span>
+                </h2>
+                <p class="text-slate-300 max-w-2xl mx-auto text-lg leading-relaxed" data-aos="fade-up"
+                    data-aos-delay="200">A conducive environment designed to inspire creativity, learning, and physical
+                    development.</p>
+            </div>
+
+            <!-- Parallax Cards -->
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Facility Card 1 -->
+                    <div class="glass-card hover-lift p-8 rounded-[2rem] group border-white/20 dark:border-white/10"
+                        data-aos="fade-up" data-aos-delay="0">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300 shadow-inner">
+                            <i class="ph-fill ph-flask text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-heading">Science Laboratory</h3>
+                        <p class="text-sm text-slate-300 mb-8 leading-relaxed">Fully equipped physics, chemistry, and
+                            biology labs for hands-on experiments.</p>
+                        <a href="pages/resources.html"
+                            class="text-xs font-bold uppercase tracking-widest text-blue-300 group-hover:text-yellow-400 transition-colors flex items-center gap-2">Explore
+                            <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                    <!-- Facility Card 2 -->
+                    <div class="glass-card hover-lift p-8 rounded-[2rem] group border-white/20 dark:border-white/10"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300 shadow-inner">
+                            <i class="ph-fill ph-desktop text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-heading">Computer Lab</h3>
+                        <p class="text-sm text-slate-300 mb-8 leading-relaxed">High-end computing facilities to stay
+                            ahead in the emerging digital world.</p>
+                        <a href="pages/resources.html"
+                            class="text-xs font-bold uppercase tracking-widest text-blue-300 group-hover:text-yellow-400 transition-colors flex items-center gap-2">Explore
+                            <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                    <!-- Facility Card 3 -->
+                    <div class="glass-card hover-lift p-8 rounded-[2rem] group border-white/20 dark:border-white/10"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300 shadow-inner">
+                            <i class="ph-fill ph-chalkboard-simple text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-heading">Digital Classrooms</h3>
+                        <p class="text-sm text-slate-300 mb-8 leading-relaxed">Smart boards and digital learning aids to
+                            make learning highly interactive.</p>
+                        <a href="pages/resources.html"
+                            class="text-xs font-bold uppercase tracking-widest text-blue-300 group-hover:text-yellow-400 transition-colors flex items-center gap-2">Explore
+                            <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                    <!-- Facility Card 4 -->
+                    <div class="glass-card hover-lift p-8 rounded-[2rem] group border-white/20 dark:border-white/10"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300 shadow-inner">
+                            <i class="ph-fill ph-basketball text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-heading">Sports Playground</h3>
+                        <p class="text-sm text-slate-300 mb-8 leading-relaxed">Sprawling playground supporting football,
+                            cricket, and various athletics.</p>
+                        <a href="pages/resources.html"
+                            class="text-xs font-bold uppercase tracking-widest text-blue-300 group-hover:text-yellow-400 transition-colors flex items-center gap-2">Explore
+                            <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Campus Gallery Section -->
+        <section id="gallery" class="py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/50 dark:bg-blue-900/30 text-primary dark:text-blue-400 mb-6 border border-blue-200/50 dark:border-blue-800/50"
+                    data-aos="fade-up">
+                    <i class="ph-fill ph-camera whitespace-nowrap"></i>
+                    <span class="text-xs font-bold uppercase tracking-widest">Visual Tour</span>
+                </div>
+                <h2 class="heading-md mb-6 text-slate-900 dark:text-white" data-aos="fade-up" data-aos-delay="100">
+                    Gallery & <span class="text-primary">Facilities</span></h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed"
+                    data-aos="fade-up" data-aos-delay="200">Take a glimpse into the spaces that inspire our students to
+                    explore, discover, and excel in every endeavor.</p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
+                    <!-- Image 1 -->
+                    <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer hover-lift shadow-sm hover:shadow-xl hover:shadow-primary/20 transition-all duration-500 bg-slate-100 dark:bg-slate-800"
+                        data-aos="zoom-in" data-aos-delay="0">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=2070&auto=format&fit=crop"
+                            alt="Science Lab"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <h4
+                                class="text-white font-bold text-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 font-heading">
+                                Science Lab</h4>
+                            <p
+                                class="text-blue-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                                Advanced equipment</p>
+                            <div
+                                class="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity delay-150 border border-white/30">
+                                <i class="ph-bold ph-arrows-out-simple text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Image 2 -->
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] md:row-span-2 cursor-pointer hover-lift shadow-sm hover:shadow-xl hover:shadow-primary/20 transition-all duration-500 bg-slate-100 dark:bg-slate-800"
+                        data-aos="zoom-in" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1568667256549-094345857637?q=80&w=2115&auto=format&fit=crop"
+                            alt="Library"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 md:p-8">
+                            <h4
+                                class="text-white font-bold text-2xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 font-heading">
+                                Central Library</h4>
+                            <p
+                                class="text-blue-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                                Over 10,000+ books</p>
+                            <div
+                                class="absolute top-6 right-6 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity delay-150 border border-white/30">
+                                <i class="ph-bold ph-arrows-out-simple text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Image 3 -->
+                    <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer hover-lift shadow-sm hover:shadow-xl hover:shadow-primary/20 transition-all duration-500 bg-slate-100 dark:bg-slate-800"
+                        data-aos="zoom-in" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop"
+                            alt="Digital Classroom"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <h4
+                                class="text-white font-bold text-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 font-heading">
+                                Digital Classroom</h4>
+                            <p
+                                class="text-blue-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                                Interactive learning</p>
+                            <div
+                                class="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity delay-150 border border-white/30">
+                                <i class="ph-bold ph-arrows-out-simple text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Image 4 -->
+                    <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer hover-lift shadow-sm hover:shadow-xl hover:shadow-primary/20 transition-all duration-500 bg-slate-100 dark:bg-slate-800"
+                        data-aos="zoom-in" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1627556592933-ffe99c1c9ab4?q=80&w=1964&auto=format&fit=crop"
+                            alt="Badminton Court"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <h4
+                                class="text-white font-bold text-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 font-heading">
+                                Badminton Court</h4>
+                            <p
+                                class="text-blue-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                                Indoor sports facility</p>
+                            <div
+                                class="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity delay-150 border border-white/30">
+                                <i class="ph-bold ph-arrows-out-simple text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Image 5 -->
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] md:row-span-2 hidden md:block cursor-pointer hover-lift shadow-sm hover:shadow-xl hover:shadow-primary/20 transition-all duration-500 bg-slate-100 dark:bg-slate-800"
+                        data-aos="zoom-in" data-aos-delay="400">
+                        <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?q=80&w=2069&auto=format&fit=crop"
+                            alt="Playground"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 md:p-8">
+                            <h4
+                                class="text-white font-bold text-2xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 font-heading">
+                                Sports Playground</h4>
+                            <p
+                                class="text-blue-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                                Football & Athletics</p>
+                            <div
+                                class="absolute top-6 right-6 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity delay-150 border border-white/30">
+                                <i class="ph-bold ph-arrows-out-simple text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Image 6 -->
+                    <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer hover-lift shadow-sm hover:shadow-xl hover:shadow-primary/20 transition-all duration-500 bg-slate-100 dark:bg-slate-800"
+                        data-aos="zoom-in" data-aos-delay="500">
+                        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1949&auto=format&fit=crop"
+                            alt="Auditorium"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <h4
+                                class="text-white font-bold text-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 font-heading">
+                                Auditorium Hall</h4>
+                            <p
+                                class="text-blue-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                                Events and assemblies</p>
+                            <div
+                                class="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity delay-150 border border-white/30">
+                                <i class="ph-bold ph-arrows-out-simple text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Image 7 -->
+                    <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer hover-lift shadow-sm hover:shadow-xl hover:shadow-primary/20 transition-all duration-500 bg-slate-100 dark:bg-slate-800"
+                        data-aos="zoom-in" data-aos-delay="600">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop"
+                            alt="Medical Infirmary"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <h4
+                                class="text-white font-bold text-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 font-heading">
+                                Medical Infirmary</h4>
+                            <p
+                                class="text-blue-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                                First-aid center</p>
+                            <div
+                                class="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity delay-150 border border-white/30">
+                                <i class="ph-bold ph-arrows-out-simple text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 md:mt-20">
+                <a href="pages/resources.html"
+                    class="inline-flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-primary/40 group uppercase tracking-widest text-sm hover-lift">
+                    View Complete Facilities
+                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- School Video Section -->
+        <section id="video-tour"
+            class="py-24 bg-white dark:bg-slate-900 relative overflow-hidden transition-colors duration-300">
+            <div class="max-w-5xl mx-auto px-6 md:px-12 text-center" data-aos="fade-up">
+                <span class="text-primary font-bold uppercase tracking-widest text-sm mb-2 block">Experience Shishu
+                    Niketan</span>
+                <h2 class="heading-md mb-12 text-slate-900 dark:text-white">Campus <span
+                        class="text-primary">Tour</span></h2>
+
+                <div
+                    class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white dark:border-slate-800 group hover-lift bg-slate-200 dark:bg-slate-800 aspect-video flex items-center justify-center">
+                    <!-- Placeholder for video, using image with play button -->
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop"
+                        alt="Campus Video Tour"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80">
+                    <div class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/40 transition-colors"></div>
+                    <button
+                        class="absolute w-24 h-24 bg-primary/90 text-white rounded-full flex items-center justify-center cursor-pointer hover:bg-primary hover:scale-110 transition-all duration-300 shadow-xl shadow-primary/30 backdrop-blur-md ripple">
+                        <i class="ph-fill ph-play text-4xl ml-2 text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership / Principal Section -->
+        <section id="leadership"
+            class="py-24 bg-slate-50 dark:bg-slate-950 relative overflow-hidden transition-colors duration-300">
+            <!-- Decorative Elements -->
+            <div
+                class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div class="text-center mb-16">
+                    <span class="text-primary font-bold uppercase tracking-widest text-sm mb-2 block"
+                        data-aos="fade-up">Message from the Desk</span>
+                    <h2 class="heading-md text-slate-900 dark:text-white" data-aos="fade-up" data-aos-delay="100">Our
+                        <span class="text-primary">Leadership</span>
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-16 md:gap-12 max-w-5xl mx-auto mt-20">
+                    <!-- Principal Card -->
+                    <div class="glass-card hover-lift p-8 md:p-10 rounded-[2.5rem] relative pt-16 border-white/50 dark:border-slate-700/50"
+                        data-aos="fade-up" data-aos-delay="0">
+                        <div
+                            class="absolute -top-12 left-10 w-24 h-24 rounded-2xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl shadow-primary/20 bg-slate-200">
+                            <!-- Placeholder Image -->
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop"
+                                alt="Principal" class="w-full h-full object-cover pointer-events-none">
+                        </div>
+                        <div class="mt-4 z-10 relative">
+                            <i
+                                class="ph-fill ph-quotes text-4xl text-blue-100 dark:text-slate-800 absolute top-4 right-4 z-[-1] pointer-events-none opacity-50"></i>
+                            <p class="text-slate-600 dark:text-slate-300 italic mb-8 leading-relaxed font-medium">
+                                "Education is not the learning of facts, but the training of the mind to think. At
+                                Shishu Niketan, our goal is to build strong characters and ignite a lifelong passion for
+                                knowledge among our students."</p>
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Dr. Anupam
+                                    Sharma</h4>
+                                <p class="text-primary font-bold text-sm uppercase tracking-wider mt-1">Principal</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vice Principal Card -->
+                    <div class="glass-card hover-lift p-8 md:p-10 rounded-[2.5rem] relative pt-16 border-white/50 dark:border-slate-700/50"
+                        data-aos="fade-up" data-aos-delay="150">
+                        <div
+                            class="absolute -top-12 left-10 w-24 h-24 rounded-2xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl shadow-primary/20 bg-slate-200">
+                            <!-- Placeholder Image -->
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop"
+                                alt="Vice Principal" class="w-full h-full object-cover pointer-events-none">
+                        </div>
+                        <div class="mt-4 z-10 relative">
+                            <i
+                                class="ph-fill ph-quotes text-4xl text-blue-100 dark:text-slate-800 absolute top-4 right-4 z-[-1] pointer-events-none opacity-50"></i>
+                            <p class="text-slate-600 dark:text-slate-300 italic mb-8 leading-relaxed font-medium">"Our
+                                curriculum is designed to balance academics with co-curricular activities, ensuring
+                                every child finds and nurtures their unique potential in a supportive, secure
+                                environment."</p>
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Mrs. Meenakshi
+                                    Das</h4>
+                                <p class="text-primary font-bold text-sm uppercase tracking-wider mt-1">Vice-Principal
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Mission Objectives Section -->
+        <section id="vision"
+            class="py-24 bg-white dark:bg-slate-900 relative overflow-hidden transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center mb-16">
+                <span class="text-primary font-bold uppercase tracking-widest text-sm mb-2 block"
+                    data-aos="fade-up">Guiding Principles</span>
+                <h2 class="heading-md mb-4 text-slate-900 dark:text-white" data-aos="fade-up" data-aos-delay="100">
+                    Vision, Mission & <span class="text-primary">Objectives</span></h2>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Vision -->
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-10 rounded-[2rem] border border-gray-100 dark:border-slate-700/50 shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 group hover-lift"
+                        data-aos="fade-up" data-aos-delay="0">
+                        <div
+                            class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-blue-200/50 dark:border-blue-800/50">
+                            <i class="ph-fill ph-eye text-3xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 font-heading">Our Vision</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">To be a leading
+                            educational institution that empowers every student to become a confident, responsible, and
+                            compassionate global citizen.</p>
+                    </div>
+
+                    <!-- Mission -->
+                    <div class="bg-primary p-10 rounded-[2rem] shadow-xl shadow-primary/30 hover:shadow-primary/50 transition-all duration-300 group hover-lift relative overflow-hidden"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="absolute -right-4 -top-4 text-white/5 group-hover:scale-110 transition-transform duration-700 ease-in-out pointer-events-none">
+                            <i class="ph-fill ph-target text-[12rem]"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <div
+                                class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300 shadow-inner border border-white/30">
+                                <i class="ph-fill ph-target text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mb-4 font-heading">Our Mission</h3>
+                            <p class="text-blue-100 leading-relaxed font-medium text-sm">To provide a holistic and
+                                inclusive learning environment that fosters academic excellence, critical thinking,
+                                ethical values, and extracurricular prowess.</p>
+                        </div>
+                    </div>
+
+                    <!-- Objectives -->
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-10 rounded-[2rem] border border-gray-100 dark:border-slate-700/50 shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 group hover-lift"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-blue-200/50 dark:border-blue-800/50">
+                            <i class="ph-fill ph-compass-tool text-3xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 font-heading">Our Objectives
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">To nurture curiosity,
+                            instil a sense of lifelong learning, promote physical well-being through sports, and
+                            encourage social responsibility.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive Timeline Section -->
+    <section id="history-timeline"
+        class="py-24 bg-light dark:bg-slate-950 relative overflow-hidden transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-16">
+            <span class="text-primary font-bold uppercase tracking-widest text-sm mb-2 block" data-aos="fade-up">Our
+                Legacy</span>
+            <h2 class="heading-md mb-4 text-slate-900 dark:text-white" data-aos="fade-up" data-aos-delay="100">School
+                <span class="text-primary">History</span></h2>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 relative">
+            <!-- Vertical Line -->
+            <div
+                class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary/20 via-primary to-primary/20 rounded-full hidden md:block">
+            </div>
+
+            <div class="space-y-12 relative z-10">
+                <!-- Timeline Item 1 -->
+                <div class="flex flex-col md:flex-row items-center justify-between w-full group" data-aos="fade-up">
+                    <div class="order-1 md:w-[45%] text-right pr-8 md:pr-0 pb-6 md:pb-0">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white font-heading">School Established
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm leading-relaxed">The foundation stone
+                            was laid to impart quality education to the local community.</p>
+                    </div>
+                    <div
+                        class="order-2 w-16 h-16 bg-white dark:bg-slate-800 rounded-full border-4 border-primary shadow-lg flex items-center justify-center shrink-0 z-10 group-hover:scale-110 transition-transform duration-300 relative shadow-primary/20">
+                        <span class="font-bold text-primary font-heading">1965</span>
+                    </div>
+                    <div class="order-3 md:w-[45%] pl-8 md:pl-0 pt-6 md:pt-0"></div> <!-- Empty space for alignment -->
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="flex flex-col md:flex-row items-center justify-between w-full group" data-aos="fade-up">
+                    <div class="order-1 md:w-[45%] pr-8 md:pr-0 pb-6 md:pb-0 md:hidden">
+                        <!-- Mobile only heading -->
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white font-heading text-right">Science
+                            Lab Introduced</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm leading-relaxed text-right">
+                            Inauguration of fully equipped physics and chemistry labs.</p>
+                    </div>
+                    <div class="order-3 md:w-[45%] md:order-1"></div> <!-- Empty space for alignment -->
+                    <div
+                        class="order-2 w-16 h-16 bg-white dark:bg-slate-800 rounded-full border-4 border-primary shadow-lg flex items-center justify-center shrink-0 z-10 group-hover:scale-110 transition-transform duration-300 relative shadow-primary/20">
+                        <span class="font-bold text-primary font-heading">1985</span>
+                    </div>
+                    <div class="order-3 md:w-[45%] pl-8 md:pl-0 pt-6 md:pt-0 md:text-left hidden md:block">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white font-heading">Science Lab
+                            Introduced</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm leading-relaxed">Inauguration of fully
+                            equipped physics and chemistry labs to foster research and innovation.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="flex flex-col md:flex-row items-center justify-between w-full group" data-aos="fade-up">
+                    <div class="order-1 md:w-[45%] text-right pr-8 md:pr-0 pb-6 md:pb-0">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white font-heading">Computer Lab
+                            Established</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm leading-relaxed">Embracing the digital
+                            age with modern computing facilities for all students.</p>
+                    </div>
+                    <div
+                        class="order-2 w-16 h-16 bg-white dark:bg-slate-800 rounded-full border-4 border-primary shadow-lg flex items-center justify-center shrink-0 z-10 group-hover:scale-110 transition-transform duration-300 relative shadow-primary/20">
+                        <span class="font-bold text-primary font-heading">2005</span>
+                    </div>
+                    <div class="order-3 md:w-[45%] pl-8 md:pl-0 pt-6 md:pt-0"></div> <!-- Empty space for alignment -->
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="flex flex-col md:flex-row items-center justify-between w-full group" data-aos="fade-up">
+                    <div class="order-1 md:w-[45%] pr-8 md:pr-0 pb-6 md:pb-0 md:hidden">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white font-heading text-right">Digital
+                            Classrooms</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm leading-relaxed text-right">Upgrade to
+                            smart boards and interactive digital learning aids.</p>
+                    </div>
+                    <div class="order-3 md:w-[45%] md:order-1"></div> <!-- Empty space for alignment -->
+                    <div
+                        class="order-2 w-16 h-16 bg-white dark:bg-slate-800 rounded-full border-4 border-primary shadow-lg flex items-center justify-center shrink-0 z-10 group-hover:scale-110 transition-transform duration-300 relative shadow-primary/20">
+                        <span class="font-bold text-primary font-heading">2020</span>
+                    </div>
+                    <div class="order-3 md:w-[45%] pl-8 md:pl-0 pt-6 md:pt-0 md:text-left hidden md:block">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white font-heading">Digital Classrooms
+                            Introduced</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm leading-relaxed">Complete overhaul of
+                            traditional classrooms into smart, digital learning environments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News, Events & Achievements Section -->
+    <section id="news-events"
+        class="py-24 bg-white dark:bg-slate-900 relative overflow-hidden transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="mb-16 flex justify-between items-end flex-wrap gap-6">
+                <div>
+                    <span class="text-primary font-bold uppercase tracking-widest text-sm mb-2 block"
+                        data-aos="fade-right">Stay Updated</span>
+                    <h2 class="heading-md text-slate-900 dark:text-white" data-aos="fade-right" data-aos-delay="100">
+                        News & <span class="text-primary">Events</span></h2>
+                </div>
+                <!-- Custom Swiper Navigation (if needed later) or simple View All button -->
+                <a href="pages/publications.html"
+                    class="text-primary font-bold uppercase tracking-widest text-sm hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-2 group"
+                    data-aos="fade-left">View All News <i
+                        class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
+            </div>
+
+            <!-- Horizontal Slider container (using simple CSS scroll snap for events) -->
+            <div class="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide"
+                style="-ms-overflow-style: none; scrollbar-width: none;" data-aos="fade-up" data-aos-delay="150"
+                id="events-slider">
+
+                <!-- Event Card 1 -->
+                <div
+                    class="min-w-[300px] md:min-w-[400px] bg-slate-50 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 group snap-center border border-gray-100 dark:border-slate-700">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                            alt="Event">
+                        <div
+                            class="absolute top-4 left-4 glass px-3 py-1.5 rounded-lg text-primary font-bold text-xs uppercase tracking-widest">
+                            15 Mar 2026
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3
+                            class="text-xl font-bold text-slate-900 dark:text-white mb-3 font-heading group-hover:text-primary transition-colors line-clamp-2">
+                            Annual Sports Meet 2026</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 line-clamp-3 leading-relaxed">Join us
+                            for the grand annual sports meet featuring track events, football finals, and athletic
+                            exhibits by students of all sections.</p>
+                        <a href="#"
+                            class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-1 group-hover:gap-2 transition-all">Read
+                            More <i class="ph-bold ph-caret-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div
+                    class="min-w-[300px] md:min-w-[400px] bg-slate-50 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 group snap-center border border-gray-100 dark:border-slate-700">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=2132&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                            alt="Event">
+                        <div
+                            class="absolute top-4 left-4 glass px-3 py-1.5 rounded-lg text-primary font-bold text-xs uppercase tracking-widest">
+                            05 Apr 2026
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3
+                            class="text-xl font-bold text-slate-900 dark:text-white mb-3 font-heading group-hover:text-primary transition-colors line-clamp-2">
+                            Science & Tech Exhibition</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 line-clamp-3 leading-relaxed">Students
+                            showcase their innovative projects and automated models focusing on sustainable development.
+                        </p>
+                        <a href="#"
+                            class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-1 group-hover:gap-2 transition-all">Read
+                            More <i class="ph-bold ph-caret-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div
+                    class="min-w-[300px] md:min-w-[400px] bg-slate-50 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 group snap-center border border-gray-100 dark:border-slate-700">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1523580494112-071d1694f8ba?q=80&w=2070&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                            alt="Event">
+                        <div
+                            class="absolute top-4 left-4 glass px-3 py-1.5 rounded-lg text-primary font-bold text-xs uppercase tracking-widest">
+                            20 May 2026
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3
+                            class="text-xl font-bold text-slate-900 dark:text-white mb-3 font-heading group-hover:text-primary transition-colors line-clamp-2">
+                            Annual Cultural Fest</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 line-clamp-3 leading-relaxed">
+                            Experience a brilliant showcase of dancing, singing, and theatrical performances by our
+                            exceptionally talented students.</p>
+                        <a href="#"
+                            class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-1 group-hover:gap-2 transition-all">Read
+                            More <i class="ph-bold ph-caret-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Achievements -->
+            <div class="mt-24">
+                <div class="text-center mb-12">
+                    <span class="text-primary font-bold uppercase tracking-widest text-sm mb-2 block"
+                        data-aos="fade-up">Wall of Fame</span>
+                    <h2 class="heading-md text-slate-900 dark:text-white" data-aos="fade-up" data-aos-delay="100">
+                        Student <span class="text-primary">Achievements</span></h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Achievement 1 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-white dark:from-slate-800 dark:to-slate-800/50 p-8 rounded-[2rem] border border-blue-100 dark:border-slate-700 hover-lift group relative overflow-hidden"
+                        data-aos="fade-up" data-aos-delay="0">
+                        <div
+                            class="absolute -right-6 -bottom-6 text-blue-100/50 dark:text-slate-700/30 group-hover:scale-110 transition-transform duration-700 pointer-events-none">
+                            <i class="ph-fill ph-student text-9xl"></i>
+                        </div>
+                        <div
+                            class="relative z-10 w-14 h-14 bg-white dark:bg-slate-700 rounded-full flex items-center justify-center mb-6 shadow-sm shadow-primary/10">
+                            <i class="ph-fill ph-medal text-2xl text-yellow-500"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading relative z-10">
+                            State Academic Topper</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 relative z-10">Rohan Das ranked 1st in
+                            the SEBA HSLC Examinations 2025.</p>
+                        <span
+                            class="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-full inline-block relative z-10 tracking-widest uppercase">Academics</span>
+                    </div>
+
+                    <!-- Achievement 2 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-white dark:from-slate-800 dark:to-slate-800/50 p-8 rounded-[2rem] border border-blue-100 dark:border-slate-700 hover-lift group relative overflow-hidden"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="absolute -right-6 -bottom-6 text-blue-100/50 dark:text-slate-700/30 group-hover:scale-110 transition-transform duration-700 pointer-events-none">
+                            <i class="ph-fill ph-trophy text-9xl"></i>
+                        </div>
+                        <div
+                            class="relative z-10 w-14 h-14 bg-white dark:bg-slate-700 rounded-full flex items-center justify-center mb-6 shadow-sm shadow-primary/10">
+                            <i class="ph-fill ph-medal text-2xl text-yellow-500"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading relative z-10">
+                            National Science Olympiad</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 relative z-10">Priya Sharma secured
+                            Gold medal in NSO 2025 at the national level.</p>
+                        <span
+                            class="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-full inline-block relative z-10 tracking-widest uppercase">Competition</span>
+                    </div>
+
+                    <!-- Achievement 3 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-white dark:from-slate-800 dark:to-slate-800/50 p-8 rounded-[2rem] border border-blue-100 dark:border-slate-700 hover-lift group relative overflow-hidden"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="absolute -right-6 -bottom-6 text-blue-100/50 dark:text-slate-700/30 group-hover:scale-110 transition-transform duration-700 pointer-events-none">
+                            <i class="ph-fill ph-basketball text-9xl"></i>
+                        </div>
+                        <div
+                            class="relative z-10 w-14 h-14 bg-white dark:bg-slate-700 rounded-full flex items-center justify-center mb-6 shadow-sm shadow-primary/10">
+                            <i class="ph-fill ph-medal text-2xl text-yellow-500"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading relative z-10">
+                            State Football Champions</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 relative z-10">Under-19 Boys Football
+                            Team clinched the State Championship trophy.</p>
+                        <span
+                            class="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-full inline-block relative z-10 tracking-widest uppercase">Sports</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials"
+        class="py-24 bg-slate-50 dark:bg-slate-950 relative overflow-hidden transition-colors duration-300">
+        <!-- Decorative Elements -->
+        <div
+            class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/3 pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center mb-16">
+            <span class="text-primary font-bold uppercase tracking-widest text-sm mb-2 block" data-aos="fade-up">What
+                They Say</span>
+            <h2 class="heading-md text-slate-900 dark:text-white mb-6" data-aos="fade-up" data-aos-delay="100">
+                Testimonials</h2>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 md:px-12 relative z-10" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper testimonialSwiper pb-14">
+                <div class="swiper-wrapper">
+                    <!-- Testimonial 1 -->
+                    <div
+                        class="swiper-slide bg-white dark:bg-slate-800 p-8 md:p-12 rounded-[2.5rem] shadow-lg shadow-slate-200/50 dark:shadow-none border border-gray-100 dark:border-slate-700 mx-2 mt-4 text-center relative group">
+                        <i
+                            class="ph-fill ph-quotes text-5xl text-primary/10 absolute top-8 left-8 group-hover:text-primary/20 transition-colors pointer-events-none"></i>
+                        <div
+                            class="w-24 h-24 mx-auto rounded-full overflow-hidden border-4 border-white dark:border-slate-700 shadow-xl mb-8 relative z-10">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=2070&auto=format&fit=crop"
+                                class="w-full h-full object-cover text-xs" alt="Alumni">
+                        </div>
+                        <p
+                            class="text-slate-600 dark:text-slate-300 italic mb-8 relative z-10 leading-relaxed text-lg font-medium">
+                            "Shishu Niketan laid the foundation for my professional journey. The teachers are incredibly
+                            supportive, and the focus on holistic development truly shapes you into a confident
+                            individual."</p>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Sneha Baruah</h4>
+                        <p class="text-primary font-bold text-xs uppercase tracking-widest mt-1">Alumni, Batch of 2018
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div
+                        class="swiper-slide bg-white dark:bg-slate-800 p-8 md:p-12 rounded-[2.5rem] shadow-lg shadow-slate-200/50 dark:shadow-none border border-gray-100 dark:border-slate-700 mx-2 mt-4 text-center relative group">
+                        <i
+                            class="ph-fill ph-quotes text-5xl text-primary/10 absolute top-8 left-8 group-hover:text-primary/20 transition-colors pointer-events-none"></i>
+                        <div
+                            class="w-24 h-24 mx-auto rounded-full overflow-hidden border-4 border-white dark:border-slate-700 shadow-xl mb-8 relative z-10">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+                                class="w-full h-full object-cover text-xs" alt="Parent">
+                        </div>
+                        <p
+                            class="text-slate-600 dark:text-slate-300 italic mb-8 relative z-10 leading-relaxed text-lg font-medium">
+                            "I am extremely satisfied with the school's infrastructure and the dedication of the
+                            teaching staff. The digital classrooms have made learning very engaging for my child."</p>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Rajiv Sarma</h4>
+                        <p class="text-primary font-bold text-xs uppercase tracking-widest mt-1">Parent</p>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div
+                        class="swiper-slide bg-white dark:bg-slate-800 p-8 md:p-12 rounded-[2.5rem] shadow-lg shadow-slate-200/50 dark:shadow-none border border-gray-100 dark:border-slate-700 mx-2 mt-4 text-center relative group">
+                        <i
+                            class="ph-fill ph-quotes text-5xl text-primary/10 absolute top-8 left-8 group-hover:text-primary/20 transition-colors pointer-events-none"></i>
+                        <div
+                            class="w-24 h-24 mx-auto rounded-full overflow-hidden border-4 border-white dark:border-slate-700 shadow-xl mb-8 relative z-10">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop"
+                                class="w-full h-full object-cover text-xs" alt="Student">
+                        </div>
+                        <p
+                            class="text-slate-600 dark:text-slate-300 italic mb-8 relative z-10 leading-relaxed text-lg font-medium">
+                            "The opportunities provided here, not just in academics but also in sports and cultural
+                            activities, are outstanding. I feel proud to be a student of Shishu Niketan."</p>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Anjali Mehta</h4>
+                        <p class="text-primary font-bold text-xs uppercase tracking-widest mt-1">Current Student, Class
+                            12</p>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Premium Footer Section -->
+    <footer
+        class="bg-dark text-slate-300 py-16 md:py-24 relative overflow-hidden transition-colors duration-300 border-t border-slate-800">
+        <!-- Abstract Decoration -->
+        <div
+            class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Info -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-3 mb-6 group">
+                        <div
+                            class="w-12 h-12 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-2xl shadow-lg shadow-primary/30 group-hover:scale-105 transition-transform">
+                            <i class="ph ph-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-white leading-tight tracking-tight font-heading">Shishu
+                                Niketan</h3>
+                            <p class="text-[10px] uppercase tracking-widest text-slate-400 font-medium">Est. 1965</p>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-sm mb-8 leading-relaxed">Nurturing Excellence, Shaping Futures. Join
+                        us in the journey of holistic education and character building.</p>
+                    <div class="flex items-center gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors duration-300 shadow-lg ripple">
+                            <i class="ph-fill ph-facebook-logo text-xl"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors duration-300 shadow-lg ripple">
+                            <i class="ph-fill ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors duration-300 shadow-lg ripple">
+                            <i class="ph-fill ph-youtube-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-heading tracking-wide uppercase text-sm">Quick Links</h4>
+                    <ul class="space-y-4">
+                        <li><a href="pages/administration.html"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                Administration</a></li>
+                        <li><a href="pages/library.html"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                Central Library</a></li>
+                        <li><a href="pages/resources.html"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                Campus Facilities</a></li>
+                        <li><a href="pages/publications.html"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                School Publications</a></li>
+                        <li><a href="pages/certification.html"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                Certifications</a></li>
+                    </ul>
+                </div>
+
+                <!-- Portals -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-heading tracking-wide uppercase text-sm">Admissions &
+                        Portals</h4>
+                    <ul class="space-y-4">
+                        <li><a href="pages/admission.html"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                Apply for Admission</a></li>
+                        <li><a href="pages/students-corner.html"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                Students Portal</a></li>
+                        <li><a href="#"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                Parents Portal</a></li>
+                        <li><a href="#"
+                                class="text-slate-400 hover:text-primary transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ph-bold ph-caret-right text-transparent group-hover:text-primary transition-colors -ml-4 group-hover:ml-0"></i>
+                                Teachers Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-heading tracking-wide uppercase text-sm">Contact Us</h4>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                            <div
+                                class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                <i class="ph-fill ph-map-pin"></i></div>
+                            <span class="text-slate-400 text-sm leading-relaxed mt-1">Shishu Niketan Higher Secondary
+                                School, Pathsala, Assam 781325</span>
+                        </li>
+                        <li class="flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                            <div
+                                class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                <i class="ph-fill ph-phone"></i></div>
+                            <span class="text-slate-400 text-sm leading-relaxed mt-1">+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                            <div
+                                class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                <i class="ph-fill ph-envelope"></i></div>
+                            <span
+                                class="text-slate-400 text-sm leading-relaxed mt-1">contact@shishuniketan.edu.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Line -->
+            <div
+                class="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs md:text-sm text-slate-500">
+                <p>&copy; 2026 Shishu Niketan Higher Secondary School. All rights reserved.</p>
+                <p class="flex items-center gap-1 group">Designed & Developed with <i
+                        class="ph-fill ph-heart text-red-500 group-hover:scale-125 transition-transform"></i> by <span
+                        class="text-slate-300 font-medium ml-1">AviNav</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none">
+        <!-- Admission Button -->
+        <a href="pages/admission.html"
+            class="pointer-events-auto bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative group ripple border border-gray-200 dark:border-slate-700">
+            <i class="ph-fill ph-student text-xl group-hover:text-primary transition-colors"></i>
+            <span
+                class="absolute right-14 bg-slate-900 dark:bg-slate-800 text-white text-xs px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 whitespace-nowrap shadow-lg">Admission
+                Enquiry</span>
+        </a>
+
+        <!-- Quick Contact -->
+        <a href="pages/contact.html"
+            class="pointer-events-auto bg-primary text-white hover:bg-secondary w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300 hover:-translate-y-1 relative group ripple">
+            <i class="ph-fill ph-chat-circle-text text-2xl"></i>
+            <span
+                class="absolute right-16 bg-slate-900 dark:bg-slate-800 text-white text-xs px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 whitespace-nowrap shadow-lg">Quick
+                Contact</span>
+            <!-- Notification Dot -->
+            <span
+                class="absolute top-0 right-0 w-4 h-4 bg-red-500 border-2 border-primary rounded-full animate-pulse"></span>
+        </a>
+    </div>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/animations.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
