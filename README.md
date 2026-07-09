@@ -7,7 +7,7 @@ The project focuses on delivering a **professional education website interface w
 
 ## 🌐 Live Demo
 
-https://abhinav20-pixel.github.io/SNHSS-School-frontend/
+https://kmr-abhinav23.github.io/SNHSS-School-frontend/
 
 
 ---
